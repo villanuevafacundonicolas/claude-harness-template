@@ -17,6 +17,7 @@ The moment you let an AI agent write code, send messages, or run on a schedule w
 | [`AGENT_SYSTEM.md`](AGENT_SYSTEM.md) | What kinds of agents exist in this setup, what triggers each, what makes each one stop |
 | [`AGENT_PROMOTION.md`](AGENT_PROMOTION.md) | The gate checklist an unattended agent has to pass before it's trusted to run on its own |
 | [`ROLLBACK_STRATEGY.md`](ROLLBACK_STRATEGY.md) | How every change stays reversible, and what to do about the few that aren't |
+| [`HUMAN_APPROVAL.md`](HUMAN_APPROVAL.md) ([español](HUMAN_APPROVAL.es.md)) | When the agent stops, who writes the data, the approval inbox, the audit log, and how corrections become rules and tests. Includes hiring-specific rules |
 | [`PROJECT_TEMPLATE.md`](PROJECT_TEMPLATE.md) | Copy-paste template for a new project's own local governance file |
 | [`examples/acme-crm/`](examples/acme-crm) | A fictional project showing the framework actually filled in — not just the blank template |
 
@@ -28,7 +29,9 @@ Three rules do most of the work:
 2. **Fixed checkpoints.** Some moments always require an explicit human "go," no matter how confident the agent is — end of a project phase, before a production deploy, before spending money, before anything leaves the local machine.
 3. **Reversibility by default.** Every material change is a commit; every commit is revertible. The few things that genuinely aren't reversible (a sent email, a purchased domain) are exactly the things gated behind rule #2.
 
-Everything else in this repo is these three rules applied to specific situations: which role owns which decision, what an unattended scheduled agent has to prove before it runs alone, how a change gets rolled back when it goes wrong.
+A fourth rule covers decisions about people: **a person chooses, the system writes**, and every correction becomes a rule and a test case. See `HUMAN_APPROVAL.md`.
+
+Everything else in this repo is these rules applied to specific situations: which role owns which decision, what an unattended scheduled agent has to prove before it runs alone, how a change gets rolled back when it goes wrong.
 
 ## How to use this
 
